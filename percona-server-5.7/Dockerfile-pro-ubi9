@@ -13,6 +13,7 @@ RUN set -ex; \
     useradd -u 1001 -r -g 1001 -s /sbin/nologin \
         -c "Default Application User" mysql
 
+ENV JEMALLOC_DOWNLOAD_SHA256 3c37d2143e15ebcc09387cb4677cee0e92267731a9b33cbda2a006a43388a6f1
 # check repository package signature in secure way
 RUN set -ex; \
     export GNUPGHOME="$(mktemp -d)"; \
@@ -30,7 +31,8 @@ RUN set -ex; \
     #microdnf -y module disable mysql; \
     curl -O https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-9; \
     rpm --import RPM-GPG-KEY-EPEL-9; \
-    curl -Lf -o /tmp/jemalloc.rpm https://rpmfind.net/linux/epel/9/Everything/x86_64/Packages/j/jemalloc-5.2.1-2.el9.x86_64.rpm; \
+    curl -Lf -o /tmp/jemalloc.rpm https://downloads.percona.com/downloads/packaging/jemalloc-5.2.1-2.el9.x86_64.rpm; \
+    echo "$JEMALLOC_DOWNLOAD_SHA256 /tmp/jemalloc.rpm" | sha256sum --strict --check; \
     rpmkeys --checksig /tmp/jemalloc.rpm; \
     rpm -i /tmp/jemalloc.rpm; \
     rm -f /tmp/jemalloc.rpm

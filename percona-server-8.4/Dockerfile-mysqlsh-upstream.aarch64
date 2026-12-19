@@ -26,6 +26,8 @@ ENV PS_REPO testing
 ENV PS_TELEMETRY_VERSION 8.4.13-14-1
 ENV CALL_HOME_DOWNLOAD_SHA256 5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
 ENV KEY_RPM_DOWNLOAD_SHA256 fcf0eab4f05a1c0de6363ac4b707600a27a9d774e9b491059e59e6921b255a84
+ENV JEMALLOC_DOWNLOAD_SHA256 fdb3e35eb595bd48b14291d4d45dbbeed96fc819df4a9789c9cef9f4af511250
+ENV GFLAGS_DOWNLOAD_SHA256 b7fa03e57da0c2babf6e3e5df00f01a1a80fa2e4f36f490a7ae1b997bddeaa8a
 ENV CALL_HOME_VERSION 0.1
 
 # It is intentionally used another UID, to have backward compatibility with
@@ -65,6 +67,8 @@ RUN set -ex; \
     rpm --import RPM-GPG-KEY-EPEL-9; \
     curl -Lf -o /tmp/jemalloc.rpm https://downloads.percona.com/downloads/packaging/jemalloc-5.2.1-2.el9.aarch64.rpm; \
     curl -Lf -o /tmp/gflags.rpm https://downloads.percona.com/downloads/packaging/gflags-2.2.2-9.el9.aarch64.rpm; \
+    echo "$JEMALLOC_DOWNLOAD_SHA256 /tmp/jemalloc.rpm" | sha256sum --strict --check; \
+    echo "$GFLAGS_DOWNLOAD_SHA256 /tmp/gflags.rpm" | sha256sum --strict --check; \
     rpmkeys --checksig /tmp/gflags.rpm /tmp/jemalloc.rpm; \
     rpm -i /tmp/jemalloc.rpm; \
     rpm -i /tmp/gflags.rpm; \

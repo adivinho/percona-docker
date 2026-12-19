@@ -42,12 +42,14 @@ RUN set -ex; \
     percona-release enable pdpxc-8.0 ${PXC_REPO}; \
     percona-release enable pxc-80 ${PXC_REPO};
 
+ENV JEMALLOC_DOWNLOAD_SHA256 fdb3e35eb595bd48b14291d4d45dbbeed96fc819df4a9789c9cef9f4af511250
 RUN set -ex; \
     curl -O https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-9; \
     rpm --import RPM-GPG-KEY-EPEL-9; \
     curl -Lf -o /tmp/libev.rpm https://downloads.percona.com/downloads/packaging/libev-4.33-6.el9.aarch64.rpm; \
     curl -Lf -o /tmp/pv.rpm https://downloads.percona.com/downloads/packaging/pv-1.6.20-1.el9.aarch64.rpm; \
     curl -Lf -o /tmp/jemalloc.rpm https://downloads.percona.com/downloads/packaging/jemalloc-5.2.1-2.el9.aarch64.rpm; \
+    echo "$JEMALLOC_DOWNLOAD_SHA256 /tmp/jemalloc.rpm" | sha256sum --strict --check; \
     curl -O https://repo.almalinux.org/almalinux/RPM-GPG-KEY-AlmaLinux-9; \
     rpm --import RPM-GPG-KEY-AlmaLinux-9; \
     curl -Lf -o /tmp/cyrus-sasl-scram.rpm https://downloads.percona.com/downloads/packaging/cyrus-sasl-scram-2.1.27-22.el9.aarch64.rpm; \
@@ -115,7 +117,7 @@ COPY percona-xtradb-cluster-icu-data-files-${FULL_PERCONA_VERSION}.aarch64.rpm /
 # we need licenses from docs
 RUN set -ex; \
     # systemd is required for nss-pam-ldap
-    curl -Lf -o /tmp/nss-pam-ldapd.rpm https://rpmfind.net/linux/epel/9/Everything/aarch64/Packages/n/nss-pam-ldapd-0.9.10-13.el9.aarch64.rpm; \
+    curl -Lf -o /tmp/nss-pam-ldapd.rpm https://downloads.percona.com/downloads/packaging/nss-pam-ldapd-0.9.10-13.el9.aarch64.rpm; \
     rpmkeys --checksig /tmp/nss-pam-ldapd.rpm; \
     rpm -iv /tmp/nss-pam-ldapd.rpm --nodeps; \
     rm -rf /tmp/nss-pam-ldapd.rpm; \

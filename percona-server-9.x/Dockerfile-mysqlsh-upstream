@@ -35,6 +35,8 @@ ENV PS_REPO testing
 ENV PS_TELEMETRY_VERSION 9.7.4-5-1
 ENV CALL_HOME_DOWNLOAD_SHA256 5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
 ENV KEY_RPM_DOWNLOAD_SHA256 fcf0eab4f05a1c0de6363ac4b707600a27a9d774e9b491059e59e6921b255a84
+ENV JEMALLOC_DOWNLOAD_SHA256 3c37d2143e15ebcc09387cb4677cee0e92267731a9b33cbda2a006a43388a6f1
+ENV GFLAGS_DOWNLOAD_SHA256 773d4c21b1067997aee0c9f936f9a10fb28a3dd074b4a5a829c2b437491aee27
 ENV CALL_HOME_VERSION 0.1
 # Do not report during Docker image creation.
 # Note that doing so, would create telemetry config file
@@ -64,6 +66,8 @@ RUN set -ex; \
     rpm --import RPM-GPG-KEY-EPEL-9; \
     curl -Lf -o /tmp/jemalloc.rpm https://downloads.percona.com/downloads/packaging/jemalloc-5.2.1-2.el9.x86_64.rpm; \
     curl -Lf -o /tmp/gflags.rpm https://downloads.percona.com/downloads/packaging/gflags-2.2.2-9.el9.x86_64.rpm; \
+    echo "$JEMALLOC_DOWNLOAD_SHA256 /tmp/jemalloc.rpm" | sha256sum --strict --check; \
+    echo "$GFLAGS_DOWNLOAD_SHA256 /tmp/gflags.rpm" | sha256sum --strict --check; \
     rpmkeys --checksig /tmp/gflags.rpm /tmp/jemalloc.rpm; \
     rpm -i /tmp/jemalloc.rpm; \
     rpm -i /tmp/gflags.rpm; \
